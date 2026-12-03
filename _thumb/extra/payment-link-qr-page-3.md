@@ -1,8 +1,11 @@
 ---
-thumb_style: "s18"
-thumb_badge: "한 줄 요약"
-thumb_title1: "멀리는 링크"
-thumb_title2: "현장은 QR"
-thumb_i1: "멀리는 링크, 현장은 QR"
-thumb_i2: "정산은 당일·익일 중 선택"
+thumb_theme: "t2"
+thumb_layout: "rows"
+thumb_size: "sq"
+thumb_badge: "결제 방식 비교"
+thumb_title1: "링크·QR·결제 페이지"
+thumb_title2: "뭐가 다를까?"
+thumb_i1: "결제 링크|멀리 있는 고객에게"
+thumb_i2: "QR|현장에서 바로 보여 줄 때"
+thumb_i3: "결제 페이지|자주 받는 금액이 있을 때"
 ---
