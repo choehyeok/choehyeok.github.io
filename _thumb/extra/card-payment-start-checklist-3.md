@@ -1,9 +1,11 @@
 ---
-thumb_style: "s15"
-thumb_badge: "첫 결제"
-thumb_title1: "첫 결제까지"
-thumb_title2: "3단계"
-thumb_i1: "가입 후 인증"
-thumb_i2: "링크·QR 만들기"
-thumb_i3: "정산 방식 고르기"
+thumb_theme: "t3"
+thumb_layout: "rows"
+thumb_badge: "준비물"
+thumb_title1: "이것만 있으면"
+thumb_title2: "돼요"
+thumb_i1: "정산계좌|본인 명의 계좌"
+thumb_i2: "전달 수단|카카오톡·문자"
+thumb_i3: "고객 휴대폰|앱 설치 없이 결제"
+thumb_size: "sq"
 ---
