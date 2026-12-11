@@ -1,9 +1,9 @@
 ---
 thumb_theme: "t10"
 thumb_layout: "plain"
-thumb_badge: "처음 읽는 가이드"
-thumb_title1: "결제 받기와"
-thumb_title2: "선정산의 차이"
-thumb_sub: "링크결제·QR결제로 받은 뒤 신청하는 기능"
-thumb_chip: "타이쿤 결제 안내"
+thumb_badge: "당일 정산 가이드"
+thumb_title1: "오늘 번 카드 매출,"
+thumb_title2: "오늘 받을 수 있을까"
+thumb_sub: "당일 정산 조건과 선정산의 차이"
+thumb_chip: "영업일 9시~22시 결제 기준"
 ---
