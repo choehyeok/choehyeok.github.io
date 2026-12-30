@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>프리랜서 견적서 양식, 바로 써서 이미지와 PDF로 무료 저장</title>
+<meta name="description" content="작업 이름과 금액을 적으면 프리랜서 견적서가 바로 만들어집니다. 부가세 10%와 3.3% 공제도 계산됩니다. 가입 없이 이미지나 PDF로 저장하고, 손님에게 보낼 문구까지 복사해 쓰세요.">
+<link rel="canonical" href="https://choehyeok.github.io/freelance-quote/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://choehyeok.github.io/freelance-quote/">
+<meta property="og:title" content="프리랜서 견적서 만들기">
+<meta property="og:description" content="적는 대로 견적서가 완성됩니다. 가입 없이 무료로 저장하세요.">
+<meta property="og:image" content="https://choehyeok.github.io/img/freelance-quote.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--blue:#2146c7;--deep:#14308f;--ink:#12182b;--sub:#525b73;--line:#cfd6e6;--red:#d4213d;--font:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 var(--font);word-break:keep-all;overflow-x:clip}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0;letter-spacing:-.03em}
+h2{font-size:22px;margin:0 0 14px;letter-spacing:-.02em}
+p{margin:0}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.form{padding:clamp(24px,4vw,56px) max(20px,4vw)}
+.form>p{color:var(--sub);margin:10px 0 16px}.top{margin-bottom:28px}[hidden]{display:none!important}.warn{color:var(--red);font-size:14px;margin-top:8px}
+.bar{display:none}.keep{margin-top:16px;color:#fff}.keep img{display:block;width:100%;margin-top:8px}
+.view{background:var(--blue);padding:clamp(24px,4vw,56px) max(20px,4vw)}
+.stick{position:sticky;top:24px;max-width:600px;margin:auto}
+canvas{display:block;width:100%;height:auto;background:#fff;box-shadow:14px 14px 0 var(--deep)}
+fieldset{border:0;border-top:2px solid var(--ink);margin:0 0 28px;padding:16px 0 0}
+legend{font-weight:700;font-size:18px;float:left;width:100%;margin-bottom:10px}
+legend+*{clear:both}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-size:14px;color:var(--sub)}
+input,select,textarea{width:100%;min-height:46px;margin-top:4px;padding:9px 12px;border:1px solid #8d97b0;border-radius:4px;background:#fff;color:var(--ink);font:16px/1.4 var(--font)}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 68px 124px 44px;gap:8px;margin-bottom:10px;align-items:end}
+.num{text-align:right}
+button,.go{min-height:48px;padding:10px 18px;border-radius:4px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:600 16px/1.4 var(--font);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.x{padding:0;min-height:46px;border-color:#8d97b0;font-size:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.save{margin-top:32px}
+.save button{flex:1 1 180px;border:0;background:#fff}
+.save .main{background:var(--ink);color:#fff}
+.say{color:#fff;min-height:26px;margin-top:10px;font-size:15px}
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border-top:2px solid var(--ink)}
+.next>div{padding:clamp(28px,4vw,52px) max(20px,4vw)}
+.msg{white-space:pre-wrap;background:#eef1fa;padding:16px 18px;margin-bottom:14px}
+.check{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);margin-bottom:14px;min-height:44px}
+.check input{width:22px;min-height:22px;margin:0;flex:none}
+.pay{background:var(--ink);color:#fff}
+.pay b{display:block;font-size:clamp(30px,4vw,44px);line-height:1.2;letter-spacing:-.03em;margin-bottom:12px}
+.pay p{color:#d6dbea;margin-bottom:20px;max-width:34em}
+.go{display:inline-block;background:var(--red);border:0;color:#fff;text-decoration:none;padding:13px 26px;font-size:18px}
+.tips{padding:clamp(28px,4vw,52px) max(20px,4vw)}
+.tips dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0}
+dt{font-weight:700;border-top:2px solid var(--blue);padding-top:10px}
+dd{margin:4px 0 0;color:var(--sub);font-size:15px}
+footer{padding:20px max(20px,4vw) 36px;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:860px){.tool,.next{grid-template-columns:minmax(0,1fr)}.stick{position:static}.tips dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.bar{display:flex;position:sticky;bottom:0;z-index:2;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:8px max(20px,4vw);margin:0 calc(-1*max(20px,4vw));font-weight:600}.bar button{min-height:44px;border:0}.view{scroll-margin-top:0}}
+@media(max-width:480px){.item{grid-template-columns:62px minmax(0,1fr) 44px}.item label:first-child{grid-column:1/-1}.item{border-bottom:1px solid var(--line);padding-bottom:12px}.tips dl{grid-template-columns:minmax(0,1fr)}canvas{box-shadow:8px 8px 0 var(--deep)}}
+@media print{@page{size:A4;margin:0}body *{visibility:hidden}.form,.next,.tips,footer,.save,.say{display:none!important}.tool{display:block}.view,.stick{padding:0;margin:0;max-width:none;background:none;position:static}canvas{visibility:visible;box-shadow:none;width:auto;max-width:210mm;max-height:296mm;margin:auto}}
+</style>
+</head>
+<body>
+<main>
+<div class="tool">
+<form class="form" id="f" autocomplete="off">
+<h1>프리랜서 견적서 만들기</h1>
+<p>가입 없이 무료입니다. 적는 대로 견적서가 바뀌고, 지금은 예시가 들어 있습니다.</p>
+<div class="row top"><button type="button" id="clear">예시 지우고 새로 쓰기</button><button type="button" id="undo" hidden>되돌리기</button></div>
+<fieldset><legend>누가 누구에게</legend>
+<div class="two">
+<label>내 이름 또는 상호<input id="me" maxlength="30" value="한결영상"></label>
+<label>내 연락처<input id="tel" maxlength="40" value="010-0000-0000"></label>
+<label>받는 분<input id="to" maxlength="30" value="봄날카페"></label>
+<label>견적 날짜<input id="date" type="date"></label>
+</div></fieldset>
+<fieldset><legend>작업과 금액</legend>
+<div><label style="margin-bottom:14px">작업 이름<input id="job" maxlength="40" value="카페 홍보영상 제작"></label>
+<div id="items"></div>
+<button type="button" id="add">항목 추가</button></div></fieldset>
+<fieldset><legend>받는 조건</legend>
+<div class="two">
+<label>세금<select id="vat"><option value="0">표시 안 함</option><option value="1">부가세 10% 더하기</option><option value="2">부가세 포함 금액</option><option value="3">3.3% 떼고 받기</option></select></label>
+<label>견적 유효기간<select id="until"><option value="7">7일</option><option value="14" selected>14일</option><option value="30">30일</option></select></label>
+<label>착수금<select id="dep"><option value="0">없음</option><option value="30">30%</option><option value="50">50%</option><option value="c">직접 입력</option></select></label>
+<label id="depw" hidden>착수금 금액<input id="depc" class="num" inputmode="numeric" value="200,000"></label>
+</div>
+<p class="warn" id="over" role="status" hidden>착수금이 받을 금액보다 커서 받을 금액까지만 넣었습니다.</p>
+<label style="margin-top:14px">메모<textarea id="memo" maxlength="200">수정 2회 포함, 최종 파일은 잔금 확인 후 전달</textarea></label></fieldset>
+<div class="bar"><span id="bt"></span><button type="button" id="see">견적서 보기</button></div>
+</form>
+<section class="view" aria-label="견적서 미리보기"><div class="stick">
+<canvas id="c" role="img" aria-label="견적서"></canvas>
+<div class="row save"><button type="button" class="main" id="png">이미지로 저장</button><button type="button" id="pdf">PDF로 저장</button></div>
+<p class="say" id="say" role="status"></p>
+<div class="keep" id="keep" hidden>아래 견적서를 길게 눌러 사진으로 저장하세요.<img id="shot" alt="완성된 견적서"></div>
+</div></section>
+</div>
+<div class="next">
+<div><h2>견적서와 같이 보낼 문구</h2>
+<p class="msg" id="msg"></p>
+<label class="check"><input type="checkbox" id="card">카드결제 가능하다는 안내도 넣기</label>
+<button type="button" id="copy">문구 복사</button></div>
+<div class="pay"><h2 id="what"></h2><b id="amt"></b>
+<p>손님이 카드로 내고 싶어 할 때, 타이쿤에서 받을 금액으로 결제 링크를 만들어 카톡이나 문자로 보내면 됩니다. 단말기도 사업자등록증도 없이 신청할 수 있고, 가입비와 월 이용료는 0원입니다. 승인을 받으면 바로 링크를 만듭니다.</p>
+<a class="go" id="go" href="https://tycoonkr.com/?utm_source=choi&amp;utm_medium=referral&amp;utm_campaign=partner_link" target="_blank" rel="noopener">카드로 받을 준비하기</a></div>
+</div>
+<section class="tips"><h2>견적서를 쓸 때 이렇게 적어 보세요</h2>
+<dl>
+<div><dt>항목은 나눠서</dt><dd>촬영, 편집, 자막처럼 나누면 손님이 무엇에 돈을 내는지 바로 압니다.</dd></div>
+<div><dt>수정 횟수</dt><dd>몇 번까지 포함인지 적어 두면 추가 작업비를 이야기하기 쉽습니다.</dd></div>
+<div><dt>착수금</dt><dd>시작 전에 받을 금액을 견적서에 적으면 말로 다시 꺼내지 않아도 됩니다.</dd></div>
+<div><dt>유효기간</dt><dd>몇 달 뒤에 같은 금액으로 해 달라는 부탁을 받을 때 기준이 됩니다.</dd></div>
+<div><dt>부가세 10%</dt><dd>부가세를 따로 받을 때 고르면 합계와 부가세가 나뉘어 나옵니다.</dd></div>
+<div><dt>3.3%</dt><dd>거래처가 세금을 떼고 보내 줄 때 고르면 실제로 받을 금액이 나옵니다.</dd></div>
+</dl></section>
+</main>
+<footer>적은 내용은 지금 이 창에만 남고 어디로도 보내지 않습니다. 창을 닫으면 사라집니다. 타이쿤 파트너가 만든 무료 도구입니다.</footer>
+<script>
+{
+const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d'),F='"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+const n=s=>Number(String(s).replace(/[^\d.]/g,''))||0,won=v=>Math.round(v).toLocaleString('ko-KR'),pad=v=>String(v).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,ko=d=>`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`;
+let items=[['촬영 1일','1','300,000'],['편집, 1분 영상','1','250,000'],['자막과 배경음악','1','50,000']];
+$('date').value=iso(new Date());$('dep').value='c';
+const ids=['me','tel','to','date','job','vat','until','dep','depc','memo','card'],get=()=>({items:items.map(i=>[...i]),v:ids.map(i=>i=='card'?$(i).checked:$(i).value)}),put=o=>{items=o.items;ids.forEach((i,k)=>i=='card'?$(i).checked=o.v[k]:$(i).value=o.v[k])};
+let old,live=false;function keep(){if(live)try{sessionStorage.setItem('quote',JSON.stringify(get()))}catch{}}
+function rows(){
+  $('items').replaceChildren(...items.map((it,i)=>{
+    const r=document.createElement('div');r.className='item';
+    ['항목','수량','단가'].forEach((t,k)=>{const l=document.createElement('label'),e=document.createElement('input');l.textContent=t;e.id=`i${i}_${k}`;e.value=it[k];e.maxLength=k?13:40;
+      if(k){e.className='num';e.inputMode=k==1?'decimal':'numeric'}
+      e.oninput=()=>{if(k==2)comma(e);else if(k==1)e.value=e.value.replace(/[^\d.]/g,'').replace(/^(\d*\.?\d*).*$/,'$1').slice(0,7);it[k]=e.value;draw()};l.append(e);r.append(l)});
+    const x=document.createElement('button');x.type='button';x.className='x';x.textContent='×';x.ariaLabel=`${i+1}번째 항목 지우기`;x.disabled=items.length<2;
+    x.onclick=()=>{items.splice(i,1);rows();draw();$('add').focus()};r.append(x);return r}));
+  $('add').disabled=items.length>=12;
+}
+function comma(e){const v=e.value.replace(/\D/g,'').slice(0,10);e.value=v?Number(v).toLocaleString('ko-KR'):''}
+function sum(){
+  const base=items.reduce((s,i)=>s+Math.round(n(i[1])*n(i[2])),0),v=$('vat').value;
+  const it=Math.floor(base*3/1000)*10,vat=v=='1'?Math.round(base*.1):v=='3'?-(it+Math.floor(it/100)*10):0,total=base+vat,d=$('dep').value;
+  const want=d=='c'?n($('depc').value):Math.round(total*d/100),dep=Math.min(total,want);
+  return{over:want>total&&total>0,base,vat,v,total,dep,rest:total-dep};
+}
+function wrap(t,w){const out=[];for(const line of String(t).split('\n')){let s='';for(const p of line.split(/(?<=\s)/)){if(s&&g.measureText((s+p).trimEnd()).width>w){out.push(s);s=''}for(const ch of p){if(s&&g.measureText(s+ch.trimEnd()).width>w){out.push(s);s=''}s+=ch}}out.push(s)}return out}
+function T(t,x,y,size,w=400,col='#12182b',al='left'){g.font=`${w} ${size}px ${F}`;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)}
+function fit(t,x,y,size,w,col,al,max){g.font=`${w} ${size}px ${F}`;while(size>14&&g.measureText(t).width>max)g.font=`${w} ${--size}px ${F}`;T(t,x,y,size,w,col,al)}
+function R(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+function draw(){
+  const s=sum(),W=1000,L=72,Rr=W-72,B='#2146c7',S='#525b73';
+  g.font=`400 23px ${F}`;const its=items.map(i=>wrap(i[0]||' ',380)),memo=$('memo').value.trim()?wrap($('memo').value.trim(),Rr-L):[];
+  const need=560+its.reduce((a,l)=>a+30+l.length*30,0)+(s.v=='1'||s.v=='3'?100:0)+110+(s.dep?150:0)+(memo.length?60+memo.length*34:0)+90,H=Math.max(1414,need);
+  c.width=W*2;c.height=H*2;g.setTransform(2,0,0,2,0,0);R(0,0,W,H,'#fff');R(0,0,W,16,B);
+  T('견적서',L,128,66,700);
+  const d=$('date').value?new Date($('date').value+'T00:00'):new Date(),e=new Date(d);e.setDate(e.getDate()+ +$('until').value);
+  T(ko(d),Rr,100,23,600,'#12182b','right');T(`${ko(e)}까지 유효`,Rr,132,20,400,S,'right');
+  R(L,172,Rr-L,3,'#12182b');
+  T('받는 분',L,216,20,400,S);fit(($('to').value||'　　　')+' 귀하',L,254,32,600,'#12182b','left',400);
+  T('보내는 사람',540,216,20,400,S);fit($('me').value||' ',540,254,32,600,'#12182b','left',Rr-540);fit($('tel').value,540,288,22,400,S,'left',Rr-540);
+  T('작업',L,340,20,400,S);fit($('job').value||' ',L,378,30,600,'#12182b','left',Rr-L);
+  let y=416;R(L,y,Rr-L,50,B);T('항목',L+18,y+33,21,600,'#fff');T('수량',560,y+33,21,600,'#fff','right');T('단가',728,y+33,21,600,'#fff','right');T('금액',Rr-18,y+33,21,600,'#fff','right');y+=50;
+  items.forEach((i,k)=>{const h=30+its[k].length*30;its[k].forEach((l,m)=>T(l,L+18,y+40+m*30,23));T(i[1],560,y+40,23,400,'#12182b','right');T(i[2],728,y+40,23,400,'#12182b','right');fit(won(Math.round(n(i[1])*n(i[2]))),Rr-18,y+40,23,600,'#12182b','right',175);y+=h;R(L,y,Rr-L,1.5,'#cfd6e6')});
+  if(s.v=='1'||s.v=='3'){T('합계',560,y+42,22,400,S,'right');T(won(s.base)+'원',Rr-18,y+42,23,400,'#12182b','right');T(s.v=='3'?'3.3% 공제':'부가세 10%',560,y+82,22,400,S,'right');T(won(s.vat)+'원',Rr-18,y+82,23,400,'#12182b','right');y+=100}
+  R(L,y,Rr-L,3,'#12182b');T(s.v=='3'?'받을 금액':'총 금액'+(s.v=='2'?' (부가세 포함)':''),L+18,y+66,26,600);fit(won(s.total)+'원',Rr-18,y+70,46,700,B,'right',520);y+=110;
+  if(s.dep){const w=Rr-L,p=Math.max(.14,Math.min(.86,s.dep/(s.total||1)));R(L,y,w*p,14,B);R(L+w*p+4,y,w*(1-p)-4,14,'#a9b7e8');T('착수금',L,y+50,20,400,S);T(won(s.dep)+'원',L,y+86,28,600);T('잔금',Rr,y+50,20,400,S,'right');T(won(s.rest)+'원',Rr,y+86,28,600,'#12182b','right');y+=130}
+  if(memo.length){y+=30;T('메모',L,y,20,400,S);memo.forEach((l,m)=>T(l,L,y+36+m*34,23));}
+  R(L,H-70,Rr-L,1.5,'#cfd6e6');T('위와 같이 견적합니다.',L,H-34,20,400,S);
+  $('depw').hidden=$('dep').value!='c';
+  c.setAttribute('aria-label',`견적서. ${$('job').value}, 총 금액 ${won(s.total)}원`);
+  const to=$('to').value.trim(),job=$('job').value.trim();
+  $('msg').textContent=`안녕하세요${to?', '+to+'님':''}. ${job?job+' ':''}견적서 보내드립니다.${s.total?s.v=='3'?`\n총 금액은 ${won(s.base)}원이고, 3.3%를 뺀 금액은 ${won(s.total)}원입니다.`:`\n총 금액은 ${won(s.total)}원${s.v=='0'?'':'(부가세 포함)'}입니다.`:''}${s.dep?`\n착수금 ${won(s.dep)}원을 보내 주시면 작업을 시작하겠습니다.`:''}${$('card').checked?'\n카드결제도 가능합니다. 말씀해 주시면 결제 링크를 보내드리겠습니다.':''}`;
+  $('what').textContent=s.dep?'이 착수금, 카드로 받으려면':s.total?'이 금액, 카드로 받으려면':'작업비를 카드로 받으려면';$('amt').textContent=won(s.dep||s.total)+'원';$('amt').hidden=!s.total;$('over').hidden=!s.over;$('bt').textContent=(s.v=='3'?'받을 금액 ':'총 ')+won(s.total)+'원';$('keep').hidden=true;keep();
+}
+function redraw(){draw();const t=c.getAttribute('aria-label')+$('f').innerText+[...$('f').elements].map(e=>e.value||'').join('')+'견적서귀하보내는사람받는분유효까지총금액착수잔금위와같이합니다0123456789,';
+  return Promise.all([400,600,700].map(w=>document.fonts.load(`${w} 20px "IBM Plex Sans KR"`,t))).then(draw,()=>{})}
+let tm;$('f').addEventListener('input',e=>{if(e.target.id=='depc')comma(e.target);draw();clearTimeout(tm);tm=setTimeout(redraw,400)});
+$('card').onchange=draw;$('f').onsubmit=e=>e.preventDefault();
+$('add').onclick=()=>{items.push(['','1','']);rows();draw();$(`i${items.length-1}_0`).focus()};
+$('clear').onclick=()=>{old=get();$('undo').hidden=false;items=[['','1','']];for(const i of['me','tel','to','job','memo','depc'])$(i).value='';$('vat').value='0';$('dep').value='0';rows();draw();$('me').focus()};
+$('undo').onclick=()=>{put(old);$('undo').hidden=true;rows();redraw();$('clear').focus()};
+$('see').onclick=()=>document.querySelector('.view').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const inapp=/KAKAOTALK|Instagram|FBAN|FBAV|Barcelona|NAVER\(inapp/i.test(navigator.userAgent);if(inapp)$('pdf').hidden=true;
+$('png').onclick=async()=>{await redraw();if(inapp){$('shot').src=c.toDataURL('image/png');$('keep').hidden=false;$('keep').scrollIntoView({block:'start'});return}c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`견적서_${($('to').value||'새견적').replace(/[\\/:*?"<>|\s]/g,'')}_${$('date').value||iso(new Date())}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);$('say').textContent='견적서 이미지를 저장했습니다.'},'image/png')};
+$('pdf').onclick=async()=>{await redraw();$('say').textContent='인쇄 창에서 "PDF로 저장"을 고르세요.';setTimeout(()=>print(),60)};
+$('copy').onclick=async()=>{const t=$('msg').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('copy').textContent=ok?'복사했습니다':'문구를 길게 눌러 복사하세요';setTimeout(()=>$('copy').textContent='문구 복사',2000)};
+try{const o=JSON.parse(sessionStorage.getItem('quote'));if(o?.items?.length)put(o)}catch{}
+rows();redraw();live=true;
+}
+</script>
+</body>
+</html>
