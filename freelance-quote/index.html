@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>프리랜서 견적서 양식, 바로 써서 이미지와 PDF로 무료 저장</title>
-<meta name="description" content="작업 이름과 금액을 적으면 프리랜서 견적서가 바로 만들어집니다. 부가세 10%와 3.3% 공제도 계산됩니다. 가입 없이 이미지나 PDF로 저장하고, 손님에게 보낼 문구까지 복사해 쓰세요.">
+<title>프리랜서 견적서 양식, 엑셀 무료 다운로드와 바로 작성</title>
+<meta name="description" content="작업 이름과 금액을 적으면 프리랜서 견적서가 바로 만들어집니다. 부가세 10%와 3.3% 공제도 계산됩니다. 가입 없이 이미지나 PDF로 저장하거나 엑셀 양식을 받고, 손님에게 보낼 문구까지 복사해 쓰세요.">
 <link rel="canonical" href="https://choehyeok.github.io/freelance-quote/">
 <link rel="icon" href="/favicon.ico">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@ h2{font-size:22px;margin:0 0 14px;letter-spacing:-.02em}
 p{margin:0}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
 .form{padding:clamp(24px,4vw,56px) max(20px,4vw)}
-.form>p{color:var(--sub);margin:10px 0 16px}.top{margin-bottom:28px}[hidden]{display:none!important}.warn{color:var(--red);font-size:14px;margin-top:8px}
+.form>p{color:var(--sub);margin:10px 0 16px}.top{margin-bottom:28px}.xl{min-height:48px;padding:11px 18px;border-radius:4px;background:var(--blue);color:#fff;font-weight:600;line-height:1.6;text-decoration:none}[hidden]{display:none!important}.warn{color:var(--red);font-size:14px;margin-top:8px}
 .bar{display:none}.keep{margin-top:16px;color:#fff}.keep img{display:block;width:100%;margin-top:8px}
 .view{background:var(--blue);padding:clamp(24px,4vw,56px) max(20px,4vw)}
 .stick{position:sticky;top:24px;max-width:600px;margin:auto}
@@ -71,7 +71,7 @@ footer{padding:20px max(20px,4vw) 36px;color:var(--sub);font-size:14px;border-to
 <form class="form" id="f" autocomplete="off">
 <h1>프리랜서 견적서 만들기</h1>
 <p>가입 없이 무료입니다. 적는 대로 견적서가 바뀌고, 지금은 예시가 들어 있습니다.</p>
-<div class="row top"><button type="button" id="clear">예시 지우고 새로 쓰기</button><button type="button" id="undo" hidden>되돌리기</button></div>
+<div class="row top"><button type="button" id="clear">예시 지우고 새로 쓰기</button><button type="button" id="undo" hidden>되돌리기</button><a class="xl" id="xl" href="/files/freelance-quote.xlsx" download="프리랜서_견적서_양식.xlsx">엑셀 양식 받기</a></div>
 <fieldset><legend>누가 누구에게</legend>
 <div class="two">
 <label>내 이름 또는 상호<input id="me" maxlength="30" value="한결영상"></label>
